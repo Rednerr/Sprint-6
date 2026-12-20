@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
 from .models import Category, Location, Post, User
+from core.constants import POSTS_BY_PAGE
 
 admin.site.unregister(User)
 
@@ -32,6 +33,7 @@ class PostAdmin(admin.ModelAdmin):
     list_editable = ('category', 'is_published', 'location')
     list_filter = ('created_at', )
     empty_value_display = '-пусто-'
+    list_per_page = POSTS_BY_PAGE
 
 
 @admin.register(Category)
