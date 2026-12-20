@@ -8,11 +8,10 @@ User = get_user_model()
 
 
 class Category(PublishedAndCreatedAt):
-
     title = models.CharField('Заголовок', max_length=FIELDS_MAX_LENGTH)
-    description = models.TextField('Описание')
+    description = models.TextField(verbose_name='Описание')
     slug = models.SlugField(
-        'Идентификатор',
+        verbose_name='Идентификатор',
         help_text='Идентификатор страницы для URL; разрешены символы '
                   'латиницы, цифры, дефис и подчёркивание.',
         unique=True
@@ -27,7 +26,8 @@ class Category(PublishedAndCreatedAt):
 
 
 class Location(PublishedAndCreatedAt):
-    name = models.CharField('Название места', max_length=FIELDS_MAX_LENGTH)
+    name = models.CharField(verbose_name='Название места',
+                            max_length=FIELDS_MAX_LENGTH)
 
     class Meta(PublishedAndCreatedAt.Meta):
         verbose_name = 'местоположение'
@@ -38,7 +38,8 @@ class Location(PublishedAndCreatedAt):
 
 
 class Post(PublishedAndCreatedAt):
-    title = models.CharField('Заголовок', max_length=FIELDS_MAX_LENGTH)
+    title = models.CharField(verbose_name='Заголовок',
+                             max_length=FIELDS_MAX_LENGTH)
     text = models.TextField('Текст')
     pub_date = models.DateTimeField(
         'Дата и время публикации',
@@ -62,7 +63,7 @@ class Post(PublishedAndCreatedAt):
         verbose_name='Категория'
     )
     image = models.ImageField(
-        'Изображение',
+        verbose_name='Изображение',
         upload_to='posts_images',
         blank=True,
     )
@@ -89,7 +90,7 @@ class Comment(models.Model):
         on_delete=models.CASCADE,
         verbose_name='Автор комментария',
     )
-    text = models.TextField('Текст комментария')
+    text = models.TextField(verbose_name='Текст комментария')
     created_at = models.DateTimeField(
         'Дата и время комментария', auto_now_add=True)
 
