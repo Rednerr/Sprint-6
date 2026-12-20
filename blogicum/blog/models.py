@@ -20,6 +20,7 @@ class Category(PublishedAndCreatedAt):
     class Meta(PublishedAndCreatedAt.Meta):
         verbose_name = 'категория'
         verbose_name_plural = 'Категории'
+        ordering = ('title',)
 
     def __str__(self) -> str:
         return self.title[:STR_LENGTH]
@@ -32,6 +33,7 @@ class Location(PublishedAndCreatedAt):
     class Meta(PublishedAndCreatedAt.Meta):
         verbose_name = 'местоположение'
         verbose_name_plural = 'Местоположения'
+        ordering = ('name',)
 
     def __str__(self) -> str:
         return self.name[:STR_LENGTH]

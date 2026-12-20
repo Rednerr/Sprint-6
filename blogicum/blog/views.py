@@ -27,11 +27,15 @@ def filter_published_posts(queryset):
     )
 
 
-def filter_posts_by_author(queryset, user):
-    posts = filter_published_posts(queryset)
-    if user.is_authenticated:
-        posts = posts | queryset.filter(author=user)
-    return posts
+def get_available_post(post_id, user):
+    posts = select_related_posts(Post.objects)
+    post = get_object_or_404(posts, pk=post_id)
+    if user != post.author:
+        post = get_object_or_404(
+            filter_published_posts(posts),
+            pk=post_id,
+        )
+    return post
 
 
 def with_counts(posts):
@@ -51,11 +55,7 @@ class PostListView(ListView):
 
 
 def post_detail(request, post_id):
-    queryset = select_related_posts(Post.objects)
-    post = get_object_or_404(
-        filter_posts_by_author(queryset, request.user),
-        pk=post_id,
-    )
+    post = get_available_post(post_id, request.user)
     comments = post.comments.select_related('author')
     form = CommentForm()
     return render(
@@ -219,11 +219,7 @@ class CommentDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
 @login_required
 def add_comment(request, post_id):
-    queryset = Post.objects.all()
-    post = get_object_or_404(
-        filter_posts_by_author(queryset, request.user),
-        pk=post_id,
-    )
+    post = get_available_post(post_id, request.user)
     form = CommentForm(request.POST or None)
     if form.is_valid():
         comment = form.save(commit=False)
